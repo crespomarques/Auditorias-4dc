@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Auditorias — Gestão de Queries</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Auditorias</h1>
+        <p class="sub">Gestão de queries, agendamentos e intervalos de datas — sem código.</p>
+      </div>
+      <div class="env">
+        <div id="dbInfo" class="pill">base de dados: —</div>
+        <button id="btnTestDb" class="btn ghost">Testar ligação</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Queries configuradas</h2>
+          <button id="btnNew" class="btn primary">+ Nova query</button>
+        </div>
+        <table id="queriesTable">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Intervalo de datas</th>
+              <th>Agendamento</th>
+              <th>Última execução</th>
+              <th>Ativa</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="queriesBody">
+            <tr><td colspan="6" class="muted">A carregar…</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <!-- Editor -->
+    <div id="overlay" class="overlay hidden">
+      <div class="modal">
+        <div class="modal-head">
+          <h2 id="modalTitle">Nova query</h2>
+          <button id="btnClose" class="btn ghost">✕</button>
+        </div>
+        <form id="queryForm" class="form">
+          <input type="hidden" id="qId" />
+
+          <label>Nome
+            <input type="text" id="qName" required placeholder="Ex.: Vendas de especialidade sem receita" />
+          </label>
+
+          <label>SQL
+            <textarea id="qSql" rows="10" spellcheck="false" placeholder="A query pode usar os parâmetros @inicio e @fim (intervalo definido abaixo). Ex.:&#10;SELECT ... WHERE DataVenda >= @inicio AND DataVenda < @fim"></textarea>
+          </label>
+          <p class="hint">Dica: usa <code>@inicio</code> e <code>@fim</code> na cláusula <code>WHERE</code> para a query respeitar o intervalo de datas escolhido (<code>@fim</code> é exclusivo).</p>
+
+          <fieldset>
+            <legend>Intervalo de datas (o que a query cobre)</legend>
+            <label class="inline">Modo
+              <select id="qDateMode">
+                <option value="previous_day">Dia anterior (omissão)</option>
+                <option value="last_n_days">Últimos N dias</option>
+                <option value="custom">Intervalo personalizado</option>
+              </select>
+            </label>
+            <label class="inline" id="wrapNDays">N dias
+              <input type="number" id="qLastNDays" min="1" value="1" />
+            </label>
+            <label class="inline" id="wrapCustomStart">Início
+              <input type="date" id="qCustomStart" />
+            </label>
+            <label class="inline" id="wrapCustomEnd">Fim
+              <input type="date" id="qCustomEnd" />
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Agendamento do envio de email</legend>
+            <label class="inline">Frequência
+              <select id="qFrequency">
+                <option value="daily">Diária</option>
+                <option value="weekly">Semanal</option>
+                <option value="monthly">Mensal</option>
+                <option value="cron">Cron (avançado)</option>
+              </select>
+            </label>
+            <label class="inline" id="wrapTime">Hora
+              <input type="time" id="qTime" value="06:00" />
+            </label>
+            <label class="inline" id="wrapDow">Dia da semana
+              <select id="qDayOfWeek">
+                <option value="1">Segunda</option>
+                <option value="2">Terça</option>
+                <option value="3">Quarta</option>
+                <option value="4">Quinta</option>
+                <option value="5">Sexta</option>
+                <option value="6">Sábado</option>
+                <option value="0">Domingo</option>
+              </select>
+            </label>
+            <label class="inline" id="wrapDom">Dia do mês
+              <input type="number" id="qDayOfMonth" min="1" max="28" value="1" />
+            </label>
+            <label class="inline" id="wrapCron">Expressão cron
+              <input type="text" id="qCron" placeholder="0 6 * * *" />
+            </label>
+            <p class="hint" id="cronPreview"></p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Email</legend>
+            <label>Destinatários (vírgulas; vazio = padrão <span id="defaultRecipient">—</span>)
+              <input type="text" id="qRecipients" placeholder="geral@farmaciaviva.pt" />
+            </label>
+            <label class="check">
+              <input type="checkbox" id="qSendWhenEmpty" /> Enviar email mesmo sem resultados
+            </label>
+          </fieldset>
+
+          <label class="check">
+            <input type="checkbox" id="qEnabled" checked /> Query ativa (entra no agendamento)
+          </label>
+
+          <div id="formError" class="error hidden"></div>
+
+          <div class="actions">
+            <button type="button" id="btnCancel" class="btn ghost">Cancelar</button>
+            <button type="submit" class="btn primary">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

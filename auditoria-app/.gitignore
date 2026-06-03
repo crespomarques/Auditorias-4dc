@@ -1,0 +1,5 @@
+node_modules/
+.env
+relatorios/*.csv
+data/queries.json
+*.log
