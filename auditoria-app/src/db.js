@@ -17,7 +17,7 @@ function buildPoolConfig(sqlCfg) {
       enableArithAbort: true,
     },
     pool: { max: 5, min: 0, idleTimeoutMillis: 30000 },
-    requestTimeout: 120000,
+    requestTimeout: sqlCfg.requestTimeout || 300000,
     connectionTimeout: 30000,
   };
 

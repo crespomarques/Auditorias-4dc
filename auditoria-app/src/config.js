@@ -33,6 +33,9 @@ const config = {
     password: trusted ? undefined : optional('SQL_PASSWORD'),
     encrypt: bool('SQL_ENCRYPT', false),
     trustServerCertificate: bool('SQL_TRUST_SERVER_CERTIFICATE', true),
+    // Tempo máximo (ms) que a app espera por uma query. Períodos grandes podem
+    // precisar de mais tempo. Por omissão 5 minutos.
+    requestTimeout: Number.parseInt(optional('SQL_REQUEST_TIMEOUT', '300000'), 10),
   },
   mail: {
     host: optional('SMTP_HOST'),
