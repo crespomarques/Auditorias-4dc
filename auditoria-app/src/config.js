@@ -45,6 +45,9 @@ const config = {
     password: optional('SMTP_PASSWORD'),
     from: optional('MAIL_FROM', 'auditoria@farmaciaviva.pt'),
     to: optional('MAIL_TO', 'geral@farmaciaviva.pt'),
+    // Reenvio automático em caso de falha temporária (ex.: 421 da Google).
+    retries: Number.parseInt(optional('SMTP_RETRIES', '3'), 10),
+    retryDelayMs: Number.parseInt(optional('SMTP_RETRY_DELAY_MS', '90000'), 10),
   },
 };
 
